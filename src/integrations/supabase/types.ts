@@ -23,6 +23,7 @@ export type Database = {
           user_id: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           function_name: string
           id?: string
@@ -43,7 +44,7 @@ export type Database = {
       }
       menus: {
         Row: {
-          courses: Json
+          courses: NonNullable<Json>
           created_at: string
           guest_count: number
           id: string
@@ -52,8 +53,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          courses?: Json
+          courses?: NonNullable<Json>
           created_at?: string
           guest_count?: number
           id?: string
@@ -63,7 +65,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          courses?: Json
+          courses?: NonNullable<Json>
           created_at?: string
           guest_count?: number
           id?: string
@@ -80,6 +82,7 @@ export type Database = {
           display_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -101,6 +104,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -131,6 +135,7 @@ export type Database = {
           user_id: string
           wine_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -189,6 +194,7 @@ export type Database = {
           wine_type: string | null
           winery: string | null
         }
+        ComputedFields: never
         Insert: {
           bottle_count?: number
           country?: string | null
