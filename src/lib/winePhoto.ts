@@ -27,3 +27,15 @@ export const getSignedPhotoUrl = async (
   if (error || !data?.signedUrl) return null;
   return data.signedUrl;
 };
+
+/** Get a signed URL only after the backend validates the guest's share link and wine. */
+export const getSharedSignedPhotoUrl = async (
+  shareToken: string,
+  wineId: string,
+): Promise<string | null> => {
+  const { data, error } = await supabase.functions.invoke<{ signedUrl?: string }>("shared-wine-photo", {
+    body: { share_token: shareToken, wine_id: wineId },
+  });
+  if (error || !data?.signedUrl) return null;
+  return data.signedUrl;
+};

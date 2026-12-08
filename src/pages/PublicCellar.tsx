@@ -61,7 +61,7 @@ const PublicCellar = () => {
               <p className="text-center text-muted-foreground py-12">Noch keine Weine in dieser Sammlung</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {wines.map(w => <WineCard key={w.id} wine={w} basePath={`/keller/${token}/wein`} />)}
+                {wines.map(w => <WineCard key={w.id} wine={w} basePath={`/keller/${token}/wein`} shareToken={token} />)}
               </div>
             )}
           </>

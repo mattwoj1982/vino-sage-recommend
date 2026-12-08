@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796737263702,
+      "tag": "0000_restrict_wine_photo_reads_to_owner",
+      "breakpoints": true
+    }
+  ]
+}

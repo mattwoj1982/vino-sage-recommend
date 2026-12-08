@@ -19,9 +19,10 @@ interface WineCardProps {
     drink_to?: number | null;
   };
   basePath?: string;
+  shareToken?: string;
 }
 
-export const WineCard = ({ wine, basePath = "/wine" }: WineCardProps) => {
+export const WineCard = ({ wine, basePath = "/wine", shareToken }: WineCardProps) => {
   const status = getDrinkStatus(wine.drink_from, wine.drink_to);
   return (
     <Link to={`${basePath}/${wine.id}`}>
@@ -30,6 +31,8 @@ export const WineCard = ({ wine, basePath = "/wine" }: WineCardProps) => {
           <WinePhoto
             photoUrl={wine.photo_url}
             alt={wine.name}
+            shareToken={shareToken}
+            wineId={wine.id}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             fallback={
               <div className="w-full h-full flex items-center justify-center">

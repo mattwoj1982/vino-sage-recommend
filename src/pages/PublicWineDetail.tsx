@@ -37,6 +37,8 @@ const PublicWineDetail = () => {
           <WinePhoto
             photoUrl={wine.photo_url}
             alt={wine.name}
+            shareToken={token}
+            wineId={wine.id}
             className="w-full h-full object-cover"
             fallback={
               <div className="w-full h-full flex items-center justify-center">
